@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="mb-3">📜 My Prediction History</h3>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-success">
+        <tr>
+          <th>Date</th><th>N</th><th>P</th><th>K</th><th>Temp</th>
+          <th>Humidity</th><th>pH</th><th>Rainfall</th><th>Crop</th><th>Fertilizer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+          <td>{{ r.N }}</td><td>{{ r.P }}</td><td>{{ r.K }}</td>
+          <td>{{ r.temperature }}</td><td>{{ r.humidity }}</td>
+          <td>{{ r.ph }}</td><td>{{ r.rainfall }}</td>
+          <td><b>{{ r.predicted_crop | capitalize }}</b></td>
+          <td>{{ r.predicted_fertilizer }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

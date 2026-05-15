@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="text-center py-5">
+      <h1 class="fw-bold text-success">🌱 Welcome to Agri Recommender</h1>
+      <p class="lead mt-3">
+        An AI-powered decision support system that helps farmers choose the best crops
+        and fertilizers based on soil nutrients, weather, and environmental data.
+      </p>
+      <div class="mt-4">
+        <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg me-3">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-success btn-lg">Login</a>
+      </div>
+    </div>
+    <hr class="my-5">
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h4>🌾 Crop Prediction</h4>
+          <p>Accurately predicts the most suitable crop based on soil nutrients and weather data.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h4>💧 Fertilizer Guidance</h4>
+          <p>Provides tailored fertilizer recommendations to improve soil health and yield.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h4>📊 History Tracking</h4>
+          <p>View and analyze your past predictions for better agricultural planning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

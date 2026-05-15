@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3 class="mb-3">🌾 Crop & Fertilizer Prediction</h3>
+      <form method="post" class="row g-3">
+        {% for field in ["N","P","K","temperature","humidity","ph","rainfall"] %}
+        <div class="col-md-6">
+          <input name="{{ field }}" type="number" step="any" class="form-control" placeholder="{{ field | capitalize }}" required>
+        </div>
+        {% endfor %}
+        <div class="col-12">
+          <button class="btn btn-success w-100">Predict</button>
+        </div>
+      </form>
+
+      {% if result %}
+      <div class="mt-4 p-3 bg-light rounded border">
+        <h4 class="text-success">✅ Recommendation</h4>
+        <p><b>Crop:</b> {{ result.crop | capitalize }}</p>
+        <p><b>Fertilizer:</b> {{ result.fertilizer }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
